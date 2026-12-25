@@ -6,7 +6,9 @@ Plays an MP4 file from the web with ExoPlayer from Jetpack Media3 and Jetpack Co
 
 ## Screenshots
 
-<!-- shots -->
+| Player | Faster playback |
+| :---: | :---: |
+| <img src="docs/screenshots/player.png" width="220" alt="Player"> | <img src="docs/screenshots/speed.png" width="220" alt="Faster playback"> |
 
 The video is the trailer of [Sintel](https://durian.blender.org/), an open movie by the Blender Foundation (CC BY 3.0).
 
