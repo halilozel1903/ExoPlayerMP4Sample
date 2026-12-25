@@ -1,64 +1,46 @@
-## How to use ExoPlayer 💻  with Kotlin in Android ⁉️
+# ExoPlayer MP4 Sample
 
-![ExoPlayer](https://miro.medium.com/v2/resize:fit:1400/format:webp/1*pO20r2y9uHG0QagTaz9Msw.png)
+[![CI](https://github.com/halilozel1903/ExoPlayerMP4Sample/actions/workflows/ci.yml/badge.svg)](https://github.com/halilozel1903/ExoPlayerMP4Sample/actions/workflows/ci.yml)
 
-**ExoPlayer** is an application level media player for Android. It provides an alternative to Android’s MediaPlayer API for playing audio and video both locally and over the Internet. ExoPlayer supports features not currently supported by Android’s MediaPlayer API, including **DASH** and **SmoothStreaming** adaptive playbacks. Unlike the MediaPlayer API, ExoPlayer is easy to customize and extend, and can be updated through Play Store application updates.
+Plays an MP4 file from the web with ExoPlayer from Jetpack Media3 and Jetpack Compose.
 
-When defining the formats that ExoPlayer supports, it’s important to note that “media formats” are defined at multiple levels. From the lowest level to the highest, these are:
+## Screenshots
 
-The format of the individual media samples (e.g., a frame of video or a frame of audio). These are sample formats. Note that a typical video file will contain media in at least two sample formats; one for video (e.g., H.264) and one for audio (e.g., AAC).
-The format of the container that houses the media samples and associated metadata. These are container formats. A media file has a single container format (e.g., MP4), which is commonly indicated by the file extension. Note that for some audio only formats (e.g., MP3), the sample and container formats may be the same.
-Adaptive streaming technologies such as DASH, SmoothStreaming and HLS. These are not media formats as such, however it’s still necessary to define what level of support ExoPlayer provides.
+| Player | Faster playback |
+| :---: | :---: |
+| <img src="docs/screenshots/player.png" width="220" alt="Player"> | <img src="docs/screenshots/speed.png" width="220" alt="Faster playback"> |
 
-For more detailed information about Exoplayer, you can review the following article: 👇🏻
+The video is the trailer of [Sintel](https://durian.blender.org/), an open movie by the Blender Foundation (CC BY 3.0).
 
-https://medium.com/@halilozel1903/exoplayer-nedir-ccae84e9f115
+## What it shows
 
-## ExoPlayer 🎥 App 📱 Screenshots 🖼
+[`PlayerScreen`](app/src/main/java/com/halil/ozel/exoplayermp4sample/PlayerScreen.kt) has the whole player:
 
-![ExoPlayer](screen_1.png)
+- It is created when the app becomes visible and released when it does not, and goes on at the same position
+- A `MediaSession`, so the buttons of headphones and keyboards work
+- Audio focus: it pauses for a phone call and when headphones are unplugged
+- Playback speed from 0.5x to 2x
+- Full screen when you turn the phone
+- An error message with a button to try again
 
-To turn on the Subtitle option on the player screen:
+An MP4 file is one quality for everyone. For a stream that adapts to the connection, see [ExoPlayerDashSample](https://github.com/halilozel1903/ExoPlayerDashSample).
 
-```kotlin 
-app:show_subtitle_button="true"
+More about ExoPlayer, in Turkish: [ExoPlayer nedir?](https://medium.com/@halilozel1903/exoplayer-nedir-ccae84e9f115)
+
+## Run it
+
+Open the project in a current Android Studio and run the `app` configuration, or build it from the command line with JDK 21:
+
+```bash
+git clone https://github.com/halilozel1903/ExoPlayerMP4Sample.git
+cd ExoPlayerMP4Sample
+./gradlew installDebug
 ```
 
-To turn on the Audio option on the Player Screen:
+## Support
 
-```kotlin 
-argType:show_subtitle_button="true"
-```
+If this project helped you, you can [buy me a coffee](https://www.buymeacoffee.com/halilozel1903).
 
-The application is playing content with **.hls** extension. The video can be rolled forward. The video can be undone.
+## License
 
-## Donation 💸
-
-If this project help 💁 you to develop, you can give me a cup of coffee. ☕
-
-[!["Buy Me A Coffee"](https://www.buymeacoffee.com/assets/img/custom_images/orange_img.png)](https://www.buymeacoffee.com/halilozel1903)
-
-## License ℹ️
-```
-MIT License
-
-Copyright (c) 2023 Halil OZEL
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-```
+MIT, see [LICENSE](LICENSE).
